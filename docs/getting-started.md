@@ -14,8 +14,8 @@ Step-by-step guide to run the assistant on your machine for the first time.
 ## 1. Build and test
 
 ```bash
-dotnet build AskYourBlog.slnx
-dotnet test AskYourBlog.slnx
+dotnet build src/AskYourBlog.slnx
+dotnet test src/AskYourBlog.slnx
 ```
 
 If either fails, stop here and send the output: the unit tests do not need Docker.

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AskYourBlog.Api/AskYourBlog.Api.csproj" />
+  <Project Path="AskYourBlog.AppHost/AskYourBlog.AppHost.csproj" />
+  <Project Path="AskYourBlog.Evaluation/AskYourBlog.Evaluation.csproj" />
+  <Project Path="AskYourBlog.ServiceDefaults/AskYourBlog.ServiceDefaults.csproj" />
+  <Project Path="AskYourBlog.Tests/AskYourBlog.Tests.csproj" />
+</Solution>
