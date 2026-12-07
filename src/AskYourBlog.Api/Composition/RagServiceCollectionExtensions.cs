@@ -22,7 +22,7 @@ public static class RagServiceCollectionExtensions
         // and the consumers ask for VectorStoreCollection<string, BlogChunk>.
         services.AddSingleton<VectorStoreCollection<string, BlogChunk>>(sp =>
         {
-            var builder = new NpgsqlDataSourceBuilder(configuration.GetConnectionString("blog"));
+            var builder = new NpgsqlDataSourceBuilder(configuration.GetConnectionString("blog-db"));
             builder.UseVector();
             var store = new PostgresVectorStore(
                 builder.Build(),

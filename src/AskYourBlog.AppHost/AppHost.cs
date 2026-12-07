@@ -1,11 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 // pgvector image: tag pg17 verified on Docker Hub (2026-11-02).
-var postgres = builder.AddPostgres("pg")
+var postgres = builder.AddPostgres("postgres")
     .WithImage("pgvector/pgvector")
     .WithImageTag("pg17")
     .WithDataVolume("askyourblog-pgdata");
-var blog = postgres.AddDatabase("blog");
+var blog = postgres.AddDatabase("blog-db");
 
 var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
     .WithReference(blog)
@@ -37,8 +37,8 @@ else
 {
     // Local: Ollama with a persistent volume so models are not downloaded again.
     var ollama = builder.AddOllama("ollama").WithDataVolume();
-    var chat = ollama.AddModel("chat", "llama3.2:3b");
-    var embeddings = ollama.AddModel("embeddings", "nomic-embed-text");
+    var chat = ollama.AddModel("local-chat-model", "llama3.2:3b");
+    var embeddings = ollama.AddModel("local-embedding-model", "nomic-embed-text");
     api.WithReference(chat).WaitFor(chat)
         .WithReference(embeddings).WaitFor(embeddings);
 }

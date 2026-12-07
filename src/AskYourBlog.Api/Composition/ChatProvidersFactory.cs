@@ -22,7 +22,7 @@ public static class ChatProvidersFactory
             providers.Add(new ProviderEntry("remote", client, TimeSpan.FromSeconds(30)));
         }
 
-        var local = OllamaConnection.TryParse(configuration.GetConnectionString("chat"));
+        var local = OllamaConnection.TryParse(configuration.GetConnectionString("local-chat-model"));
         if (local is not null)
         {
             providers.Add(new ProviderEntry("local", new OllamaApiClient(local.Endpoint, local.Model), TimeSpan.FromSeconds(180)));

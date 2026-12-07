@@ -12,7 +12,7 @@ public sealed class DatabaseInitializer(
     public async Task StartAsync(CancellationToken cancellationToken)
     {
         // Needs privileges to create the extension. A plain data source: UseVector() needs the extension first.
-        await using var dataSource = NpgsqlDataSource.Create(configuration.GetConnectionString("blog")!);
+        await using var dataSource = NpgsqlDataSource.Create(configuration.GetConnectionString("blog-db")!);
         await using var command = dataSource.CreateCommand("CREATE EXTENSION IF NOT EXISTS vector");
         await command.ExecuteNonQueryAsync(cancellationToken);
 
