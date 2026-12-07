@@ -1,17 +1,19 @@
-# ask-your-blog
+# ai-ask-your-blog
 
 RAG assistant over the posts of [mookiefumi.com](https://mookiefumi.com). It answers with the blog's content, cites the post URL and says "I don't know" when there is no evidence.
 
-Stack: .NET 10, Aspire, PostgreSQL + pgvector, Microsoft.Extensions.AI, local Ollama embeddings.
+Stack: .NET 10, Aspire 17, PostgreSQL + pgvector, Microsoft.Extensions.AI 11, Npgsql 11, local Ollama embeddings. Chat runs on a local Ollama model, or on a remote OpenAI-compatible provider (Groq, OpenRouter) with the local model as fallback.
 
 ## Layout
 
-- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes).
+- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes). Resources: `postgres`, `blog-db`, `ollama`, `local-chat-model` (llama3.2:3b), `local-embedding-model` (nomic-embed-text) and `api`.
 - `src/AskYourBlog.Api`: ingestion, chunking, retrieval, chat with provider fallback and the `/api/v1` endpoints (`ask`, `search`, `ingest`), plus OpenAPI and Scalar in development.
 - `src/AskYourBlog.Evaluation`: golden set runner.
 - `src/AskYourBlog.Tests`: unit tests.
 - `src/AskYourBlog.slnx`: the solution.
 - `golden/`: the golden set.
+- `global.json`: pins the .NET SDK (10.0.404, rolling forward within 10.0).
+- `.vscode/launch.json`: launch configurations for the AppHost (http, https) and the golden set runner.
 
 ## Posts source
 
@@ -34,19 +36,19 @@ dotnet user-secrets set "Parameters:posts-dir" "<path-to-blog>/src/content/posts
 dotnet user-secrets set "Parameters:admin-key" "<any-long-random-string>"
 ```
 
-Only these two are required. The remote chat provider is optional: the AppHost wires it only when `chat-endpoint`, `chat-model` and `chat-api-key` are all set (Groq: `https://api.groq.com/openai/v1`, OpenRouter: `https://openrouter.ai/api/v1`). Without them only local Ollama answers.
+Only these two are required. The remote chat provider is optional: the AppHost wires it only when `chat-endpoint`, `chat-model` and `chat-api-key` are all set (Groq: `https://api.groq.com/openai/v1`, OpenRouter: `https://openrouter.ai/api/v1`). Set them the same way with `dotnet user-secrets set "Parameters:chat-endpoint" ...`. Without them only local Ollama answers; with them the remote provider goes first and local Ollama is the fallback.
 
 ```bash
 dotnet run --project src/AskYourBlog.AppHost
 ```
 
-In VS Code, the `AppHost [http]` and `AppHost [https]` launch configurations do the same.
+In VS Code, the `AppHost [http]` and `AppHost [https]` launch configurations do the same. Parameters not set in user secrets are asked for in the Aspire dashboard.
 
 Open the Aspire dashboard (the URL is printed in the console) and wait until `api` is running. The `api` resource has a **Scalar** link: the interactive API page is at `/scalar/v1` and the OpenAPI document at `/openapi/v1.json` (development only).
 
-If the .NET SDK was installed outside the default location (for example with dotnetup), set `DOTNET_ROOT` so the native AppHost executable finds it. The Kestrel warning about the developer certificate is harmless locally on Linux: use the `http` endpoint.
+If the .NET SDK was installed outside the default location (for example with dotnetup), set `DOTNET_ROOT` so the native AppHost executable finds it. The Kestrel warning about the ASP.NET Core developer certificate not being trusted is harmless locally on Linux: use the `http` endpoint.
 
-Ingestion is not automatic (about 5 minutes on a modest machine). The second run should change nothing:
+Ingestion is not automatic (about 5 minutes on a modest CPU-only machine). It is incremental: a second run only processes posts that changed. Take the API port from the `api` resource in the dashboard (Scalar and `POST /api/v1/ingest` work from there too):
 
 ```bash
 curl -X POST http://localhost:<api-port>/api/v1/ingest -H "X-Admin-Key: <your admin key>"
@@ -69,7 +71,11 @@ With the API running and the index populated:
 dotnet run --project src/AskYourBlog.Evaluation -- http://localhost:<api-port> golden/golden.v1.jsonl
 ```
 
-In VS Code use the `Evaluation (golden set)` launch configuration; it asks for the API URL. It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
+Without arguments the URL defaults to `http://localhost:5136`, the API's own `http` profile, which is not necessarily the port Aspire assigns, so pass the one in the dashboard. In VS Code use the `Evaluation (golden set)` launch configuration; it asks for the API URL. It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
+
+## Dependencies
+
+All direct packages are on their latest stable version. `Microsoft.AspNetCore.OpenApi` stays on 10.0.x because its 11.x release targets net11.0 only. There are no overrides or pins of transitive packages.
 
 ## Status
 

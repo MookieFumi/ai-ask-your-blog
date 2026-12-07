@@ -12,7 +12,6 @@ namespace AskYourBlog.Api.Composition;
 
 public static class RagServiceCollectionExtensions
 {
-    // Not run against a real database yet.
     public static IServiceCollection AddRag(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddSingleton(EmbeddingGeneratorFactory.Create(configuration));
