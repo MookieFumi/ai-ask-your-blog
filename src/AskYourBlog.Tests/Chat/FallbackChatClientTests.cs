@@ -34,6 +34,21 @@ public sealed class FallbackChatClientTests
         Assert.Equal(1, second.Calls);
     }
 
+    [Theory]
+    [InlineData(HttpStatusCode.Unauthorized)]
+    [InlineData(HttpStatusCode.Forbidden)]
+    [InlineData(HttpStatusCode.NotFound)]
+    public async Task Falls_back_when_a_provider_is_misconfigured(HttpStatusCode status)
+    {
+        var second = new StubChatClient(() => Task.FromResult(StubChatClient.Reply("ok")));
+        var client = Create(new StubChatClient(() => Fail(status)), second);
+
+        var response = await client.GetResponseAsync([new ChatMessage(ChatRole.User, "hi")]);
+
+        Assert.Equal("ok", response.Text);
+        Assert.Equal(1, second.Calls);
+    }
+
     [Fact]
     public async Task Does_not_fall_back_on_bad_request()
     {

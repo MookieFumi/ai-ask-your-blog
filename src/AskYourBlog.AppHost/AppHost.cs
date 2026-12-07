@@ -1,4 +1,10 @@
+using Microsoft.Extensions.Configuration;
+
 var builder = DistributedApplication.CreateBuilder(args);
+
+// Read the AppHost user secrets here, before the optional parameters are checked. The check below runs while
+// the builder is being composed, and it must not depend on when or whether the builder loads user secrets.
+builder.Configuration.AddUserSecrets(typeof(Program).Assembly, optional: true);
 
 // pgvector image: tag pg17 verified on Docker Hub (2026-11-02).
 // The password is an explicit parameter. Without it Aspire generates one per resource name and keeps it
@@ -20,10 +26,25 @@ var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
 // Remote chat provider (Groq or OpenRouter) is optional: it is wired only when endpoint, model and key
 // are all set (user secrets "Parameters:chat-*"). Without them only the local Ollama model answers.
 // Base URLs verified in the official docs (2026-11-02): https://api.groq.com/openai/v1 and https://openrouter.ai/api/v1
-var hasRemoteChat = new[] { "chat-endpoint", "chat-model", "chat-api-key" }
-    .All(name => !string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]));
+var missingChatParameters = new[] { "chat-endpoint", "chat-model", "chat-api-key" }
+    .Where(name => string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]))
+    .ToList();
+var hasRemoteChat = missingChatParameters.Count == 0;
+// Names only, never values.
+Console.WriteLine($"AppHost parameters found in configuration: {string.Join(", ", builder.Configuration.GetSection("Parameters").GetChildren().Select(c => c.Key))}.");
+Console.WriteLine(hasRemoteChat
+    ? "Remote chat provider: enabled."
+    : $"Remote chat provider: disabled, no value for {string.Join(", ", missingChatParameters)}. Only local Ollama will answer.");
 if (hasRemoteChat)
 {
+    // Shown in the dashboard as an external dependency. Informational only: no health check, so it never
+    // spends quota or sends the key. The URL is the same chat-endpoint the API uses.
+    if (Uri.TryCreate(builder.Configuration["Parameters:chat-endpoint"], UriKind.Absolute, out var chatUri))
+    {
+        var remoteChat = builder.AddExternalService("remote-chat", chatUri);
+        api.WithReference(remoteChat);
+    }
+
     api.WithEnvironment("Chat__Remote__Endpoint", builder.AddParameter("chat-endpoint"))
         .WithEnvironment("Chat__Remote__Model", builder.AddParameter("chat-model"))
         .WithEnvironment("Chat__Remote__ApiKey", builder.AddParameter("chat-api-key", secret: true));

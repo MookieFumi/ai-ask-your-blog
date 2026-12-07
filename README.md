@@ -6,7 +6,7 @@ Stack: .NET 10, Aspire 17, PostgreSQL + pgvector, Microsoft.Extensions.AI 11, Np
 
 ## Layout
 
-- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes). Resources: `postgres`, `blog-db`, `ollama`, `local-chat-model` (llama3.2:3b), `local-embedding-model` (nomic-embed-text) and `api`.
+- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes). Resources: `postgres`, `blog-db`, `ollama`, `local-chat-model` (llama3.2:3b), `local-embedding-model` (nomic-embed-text), `api` and, when the remote chat is configured, `remote-chat` (an informational external resource without health check).
 - `src/AskYourBlog.Api`: ingestion, chunking, retrieval, chat with provider fallback and the `/api/v1` endpoints (`ask`, `search`, `ingest`), plus OpenAPI and Scalar in development.
 - `src/AskYourBlog.Evaluation`: golden set runner.
 - `src/AskYourBlog.Tests`: unit tests.
@@ -75,7 +75,7 @@ curl -X POST http://localhost:<api-port>/api/v1/search -H "Content-Type: applica
 
 ## Evaluation
 
-`golden/golden.v1.jsonl` holds 20 draft questions (15 answerable, 3 without an answer in the published posts, 2 with exact terms). It is a draft: review the questions and expected posts before trusting the numbers.
+`golden/golden.v1.jsonl` holds 56 draft questions (43 answerable, 13 without an answer in the published posts; they include questions that combine two posts, exact terms, English questions and questions about topics that only exist in unpublished posts). It is a draft: review the questions and expected posts before trusting the numbers.
 
 With the API running and the index populated:
 
@@ -84,6 +84,10 @@ dotnet run --project src/AskYourBlog.Evaluation -- http://localhost:<api-port> g
 ```
 
 Without arguments the URL defaults to `http://localhost:5136`, the API's own `http` profile, which is not necessarily the port Aspire assigns, so pass the one in the dashboard. In VS Code use the `Evaluation (golden set)` launch configuration; it asks for the API URL. It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
+
+## Retrieval
+
+Each chunk is embedded as `Post title > Section` followed by its text. A question fetches `Rag:Candidates` chunks (24), then keeps at most `Rag:MaxPerPost` per post (2) up to `Rag:Top` (6) in ranking order, so a question that needs two posts sees both. These values are in `appsettings.json`. After changing them, or the chunking, run the ingestion again (delete the volume or bump the collection version suffix when the chunks change) and run the golden set to compare.
 
 ## Dependencies
 

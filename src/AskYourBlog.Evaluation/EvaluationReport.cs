@@ -1,28 +1,32 @@
 namespace AskYourBlog.Evaluation;
 
+// Retrieval metrics use the questions whose search worked; generation metrics use the questions
+// whose search and ask both worked. Failed calls are counted in ErrorCount, not hidden in the ratios.
 public sealed record EvaluationReport(IReadOnlyList<QuestionResult> Results)
 {
-    private IEnumerable<QuestionResult> Answerable => Results.Where(r => r.Question.Answerable);
+    private IEnumerable<QuestionResult> Searched => Results.Where(r => r.Searched);
 
-    private IEnumerable<QuestionResult> Unanswerable => Results.Where(r => !r.Question.Answerable);
+    private IEnumerable<QuestionResult> Asked => Results.Where(r => r.Asked);
+
+    public int ErrorCount => Results.Count(r => r.HasError);
 
     // Retrieval: is an expected post among the top-k hits?
-    public double RecallAtK => Ratio(Answerable.Count(r => r.ExpectedPostRetrieved), Answerable.Count());
+    public double RecallAtK => Ratio(Searched.Count(r => r.Question.Answerable && r.ExpectedPostRetrieved), Searched.Count(r => r.Question.Answerable));
 
     // Generation: did the answer cite an expected post?
-    public double CitationHitRate => Ratio(Answerable.Count(r => r.Found && r.CitedExpectedPost), Answerable.Count());
+    public double CitationHitRate => Ratio(Asked.Count(r => r.Question.Answerable && r.Found && r.CitedExpectedPost), Asked.Count(r => r.Question.Answerable));
 
     // Abstention: unanswerable questions that got "no lo sé".
-    public double AbstentionAccuracy => Ratio(Unanswerable.Count(r => !r.Found), Unanswerable.Count());
+    public double AbstentionAccuracy => Ratio(Asked.Count(r => !r.Question.Answerable && !r.Found), Asked.Count(r => !r.Question.Answerable));
 
     // Citations must point to posts that were actually retrieved.
-    public double CitationValidity => Ratio(Results.Count(r => r.CitationsAllRetrieved), Results.Count);
+    public double CitationValidity => Ratio(Asked.Count(r => r.CitationsAllRetrieved), Asked.Count());
 
     // Lowest top score among answerable questions, and highest among unanswerable ones.
     // A MinScore between the two separates them; if they overlap, no threshold is enough.
-    public double? LowestAnswerableScore => Answerable.Select(r => (double?)r.BestScore).DefaultIfEmpty().Min();
+    public double? LowestAnswerableScore => Searched.Where(r => r.Question.Answerable).Select(r => (double?)r.BestScore).DefaultIfEmpty().Min();
 
-    public double? HighestUnanswerableScore => Unanswerable.Select(r => (double?)r.BestScore).DefaultIfEmpty().Max();
+    public double? HighestUnanswerableScore => Searched.Where(r => !r.Question.Answerable).Select(r => (double?)r.BestScore).DefaultIfEmpty().Max();
 
     private static double Ratio(int numerator, int denominator)
     {

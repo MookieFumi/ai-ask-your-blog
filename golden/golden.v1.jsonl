@@ -15,6 +15,42 @@
 {"question":"¿Cómo protejo microservicios con Keycloak y cómo se traduce a Entra ID?","expectedSlugs":["2026-08-18-microservicios-oauth-keycloak-lab","2026-08-17-oauth-oidc-keycloak-entra-id"],"answerable":true}
 {"question":"¿Qué dice el blog sobre GraphQL?","expectedSlugs":[],"answerable":false}
 {"question":"¿Cómo despliego mi API con Terraform en AWS?","expectedSlugs":[],"answerable":false}
-{"question":"¿Cómo configuro Redis como caché distribuida entre dos instancias de mi API?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo configuro Redis como caché distribuida entre dos instancias de mi API?","expectedSlugs":["2026-11-08-dos-instancias-dos-verdades-balanceador"],"answerable":true}
 {"question":"What is the GitVersion.yml file for?","expectedSlugs":["2026-09-21-gitversion-versionado-semantico-dotnet"],"answerable":true}
 {"question":"¿Qué hace el atributo ObservableProperty del Community Toolkit?","expectedSlugs":["2024-06-11-maui-mvvm-community-toolkit"],"answerable":true}
+{"question":"¿Cómo indexo mis datos en Elasticsearch desde .NET?","expectedSlugs":[],"answerable":false}
+{"question":"¿Qué es el problema N+1 en Entity Framework Core?","expectedSlugs":["2026-10-21-ef-core-n-mas-1"],"answerable":true}
+{"question":"¿Cuándo es mejor la paginación keyset que Skip y Take?","expectedSlugs":["2026-10-27-ef-core-paginacion-offset-keyset"],"answerable":true}
+{"question":"¿Qué hace AsNoTracking y cuándo no conviene usarlo?","expectedSlugs":["2026-10-23-ef-core-asnotracking-lecturas"],"answerable":true}
+{"question":"¿Por qué un ToList antes de un Where trae toda la tabla a memoria?","expectedSlugs":["2026-10-29-ef-core-filtrar-en-memoria"],"answerable":true}
+{"question":"¿Qué es la explosión cartesiana y cómo la evita AsSplitQuery?","expectedSlugs":["2026-10-31-ef-core-explosion-cartesiana-split-query"],"answerable":true}
+{"question":"¿Cuándo uso ExecuteUpdate en lugar de SaveChanges dentro de un bucle?","expectedSlugs":["2026-11-02-ef-core-executeupdate-savechanges-bucle"],"answerable":true}
+{"question":"¿Qué diferencia hay entre readiness, liveness y startup probes y cómo hago que un pod se apague sin perder trabajo?","expectedSlugs":["2026-10-13-probes-kubernetes-readiness-liveness-startup","2026-10-15-apagado-ordenado-pods-background-services"],"answerable":true}
+{"question":"Quiero versionar mi API y no romper a los clientes: ¿qué opciones tengo?","expectedSlugs":["2026-09-28-versionado-mapgroup-asp-versioning","2026-10-03-cambios-incompatibles-contrato-openapi","2026-11-06-migrar-api-sin-que-clientes-se-enteren"],"answerable":true}
+{"question":"¿Cómo pruebo mi sistema completo en tests sin depender de la máquina de cada desarrollador?","expectedSlugs":["2026-10-09-tests-sistema-aspire","2026-10-17-testcontainers-tests-api-dotnet"],"answerable":true}
+{"question":"¿Cómo envío eventos al navegador desde una Minimal API sin SignalR?","expectedSlugs":["2026-09-29-server-sent-events-minimal-apis"],"answerable":true}
+{"question":"¿Para qué sirve IExceptionHandler en una Minimal API?","expectedSlugs":["2026-10-05-iexceptionhandler-problem-details-minimal-apis"],"answerable":true}
+{"question":"¿Qué es Directory.Build.props y qué pongo dentro?","expectedSlugs":["2026-09-12-directory-build-props-contrato-calidad"],"answerable":true}
+{"question":"¿Cómo evito que un paquete NuGet tenga versiones distintas en cada proyecto de la solución?","expectedSlugs":["2026-09-13-central-package-management-nuget"],"answerable":true}
+{"question":"¿Cómo empaqueto una biblioteca NuGet para .NET 10, .NET 8 y .NET Standard a la vez?","expectedSlugs":["2026-11-30-multitarget-paquete-nuget"],"answerable":true}
+{"question":"¿Qué es OpenSpec y cómo se propone un change?","expectedSlugs":["2026-09-01-openspec-1-del-init-al-change"],"answerable":true}
+{"question":"¿Qué es un workload en .NET y cómo se instala para MAUI?","expectedSlugs":["2024-05-27-maui-101","2024-05-28-net-workloads"],"answerable":true}
+{"question":"¿Cómo creo una plantilla de solución con dotnet new para no copiar el último repo?","expectedSlugs":["2026-11-09-templates-soluciones-dotnet-deja-de-copiar-el-ultimo-repo"],"answerable":true}
+{"question":"¿Cómo despliego un MCP server en Kubernetes local con Aspire y Rancher Desktop?","expectedSlugs":["2026-08-16-mcp-server-kubernetes-rancher-desktop"],"answerable":true}
+{"question":"¿Qué se lleva Aspire a Kubernetes y qué tengo que poner yo?","expectedSlugs":["2026-10-11-aspire-kubernetes-helm-kind"],"answerable":true}
+{"question":"¿Cómo evito las magic strings al internacionalizar una aplicación ASP.NET Core?","expectedSlugs":["2017-01-08-evitar-magic-strings-net-core"],"answerable":true}
+{"question":"How do I use Firebase Remote Config in Xamarin Forms?","expectedSlugs":["2019-12-17-firebase-remote-config-in-xamarin-forms","2019-12-17-firebase-remote-config-en-xamarin-forms"],"answerable":true}
+{"question":"How do I organize feature folders with Prism?","expectedSlugs":["2019-12-19-feature-folder-with-prism-xamarin-forms","2019-12-19-feature-folder-con-prism-xamarin-forms"],"answerable":true}
+{"question":"How do I unit test ViewModels?","expectedSlugs":["2019-10-29-unit-testing-the-way-i-test-my-viewmodels"],"answerable":true}
+{"question":"How do I run unit tests from the macOS terminal?","expectedSlugs":["2019-10-20-unit-testing-tools-using-your-macos-terminal"],"answerable":true}
+{"question":"¿Qué es OAuth 2.1 y cómo se diferencia de OpenID Connect?","expectedSlugs":["2026-08-17-oauth-oidc-keycloak-entra-id"],"answerable":true}
+{"question":"¿Qué es BOLA y cómo protejo una API de OWASP?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo implemento una saga con compensaciones para cuando falla un paso?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cuándo uso AddDbContextPool en lugar de AddDbContext?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo audito los cambios con un SaveChangesInterceptor en EF Core?","expectedSlugs":[],"answerable":false}
+{"question":"¿Qué es un value object en DDD y cómo se modela en C#?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo implemento CQRS con MediatR?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo escribo tests end to end con Playwright?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo gestiono el estado global en una aplicación React?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo ejecuto un modelo de lenguaje en local con Ollama?","expectedSlugs":[],"answerable":false}
+{"question":"Which cloud provider is cheapest for hosting a .NET API?","expectedSlugs":[],"answerable":false}

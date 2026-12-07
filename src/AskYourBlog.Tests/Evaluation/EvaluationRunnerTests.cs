@@ -43,6 +43,41 @@ public sealed class EvaluationRunnerTests
         Assert.Equal(0.3, report.HighestUnanswerableScore);
     }
 
+    private sealed class FailingAskApi : IBlogApi
+    {
+        public Task<IReadOnlyList<SearchHit>> SearchAsync(string question, CancellationToken ct)
+        {
+            return Task.FromResult<IReadOnlyList<SearchHit>>([new SearchHit("post-a", "S", "https://x/post-a", 0.8)]);
+        }
+
+        public Task<AskOutcome> AskAsync(string question, CancellationToken ct)
+        {
+            if (question == "boom")
+            {
+                throw new HttpRequestException("500");
+            }
+
+            return Task.FromResult(new AskOutcome(true, ["https://x/post-a"]));
+        }
+    }
+
+    [Fact]
+    public async Task A_failed_ask_is_recorded_and_the_run_continues()
+    {
+        var questions = new[]
+        {
+            new GoldenQuestion("boom", ["post-a"], true),
+            new GoldenQuestion("fine", ["post-a"], true)
+        };
+
+        var report = await new EvaluationRunner(new FailingAskApi()).RunAsync(questions, default);
+
+        Assert.Equal(2, report.Results.Count);
+        Assert.Equal(1, report.ErrorCount);
+        Assert.Equal(1.0, report.RecallAtK);
+        Assert.Equal(1.0, report.CitationHitRate);
+    }
+
     [Fact]
     public void Golden_file_is_valid()
     {
@@ -50,7 +85,7 @@ public sealed class EvaluationRunnerTests
 
         var questions = GoldenSetReader.Read(path);
 
-        Assert.Equal(20, questions.Count);
+        Assert.Equal(56, questions.Count);
         Assert.All(questions.Where(q => !q.Answerable), q => Assert.Empty(q.ExpectedSlugs));
         Assert.All(questions.Where(q => q.Answerable), q => Assert.NotEmpty(q.ExpectedSlugs));
     }

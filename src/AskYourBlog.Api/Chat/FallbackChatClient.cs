@@ -23,6 +23,11 @@ public sealed class FallbackChatClient(IReadOnlyList<ProviderEntry> providers, I
             {
                 return await provider.Client.GetResponseAsync(list, options, cts.Token);
             }
+            catch (Exception e) when (TransientErrorClassifier.IsProviderConfigurationError(e))
+            {
+                logger.LogError(e, "Provider {Provider} looks misconfigured (wrong key, no access or unknown model); trying the next one", provider.Name);
+                errors.Add(e);
+            }
             catch (Exception e) when (TransientErrorClassifier.IsTransient(e, cancellationToken))
             {
                 logger.LogWarning(e, "Provider {Provider} failed with a transient error; trying the next one", provider.Name);

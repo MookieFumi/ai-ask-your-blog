@@ -36,6 +36,12 @@ public static class RagServiceCollectionExtensions
         services.AddSingleton<MarkdownChunker>();
         services.AddSingleton<PostReader>();
         services.AddSingleton<IngestService>();
+        services.AddSingleton(new RetrievalOptions
+        {
+            Top = configuration.GetValue("Rag:Top", 6),
+            MaxPerPost = configuration.GetValue("Rag:MaxPerPost", 2),
+            Candidates = configuration.GetValue("Rag:Candidates", 24)
+        });
         services.AddSingleton<Retriever>();
         services.AddSingleton(new AnswerOptions { MinScore = configuration.GetValue("Rag:MinScore", 0.5) });
         services.AddSingleton<IChatClient>(sp => new ChatClientBuilder(
