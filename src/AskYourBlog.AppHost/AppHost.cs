@@ -11,7 +11,8 @@ var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
     .WithReference(blog)
     .WaitFor(blog)
     .WithEnvironment("Blog__PostsDir", builder.AddParameter("posts-dir"))
-    .WithEnvironment("Admin__Key", builder.AddParameter("admin-key", secret: true));
+    .WithEnvironment("Admin__Key", builder.AddParameter("admin-key", secret: true))
+    .WithUrlForEndpoint("http", _ => new ResourceUrlAnnotation { Url = "/scalar/v1", DisplayText = "Scalar" });
 
 // Remote chat provider (Groq or OpenRouter) is optional: it is wired only when endpoint, model and key
 // are all set (user secrets "Parameters:chat-*"). Without them only the local Ollama model answers.

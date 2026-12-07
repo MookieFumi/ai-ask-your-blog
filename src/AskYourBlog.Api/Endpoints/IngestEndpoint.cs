@@ -17,7 +17,7 @@ public static class IngestEndpoint
 
             var report = await service.RunAsync(configuration["Blog:PostsDir"]!, configuration["Blog:BaseUrl"]!, ct);
             return Results.Ok(report);
-        });
+        }).WithSummary("Indexes the published posts. Requires the X-Admin-Key header.");
 
         return routes;
     }

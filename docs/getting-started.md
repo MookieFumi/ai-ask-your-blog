@@ -44,6 +44,10 @@ Open the Aspire dashboard (the URL is printed in the console). The first start p
 
 Expected, not confirmed: the `DatabaseInitializer` creates the vector extension and the collection `blog_768d_v1` on start.
 
+The Aspire dashboard lists a **Scalar** link on the `api` resource (the interactive API page, development only). The OpenAPI document is at `/openapi/v1.json` and the page at `/scalar/v1`. If the dashboard link is missing, open that path on the API's http port.
+
+The Kestrel warning about the ASP.NET Core developer certificate not being trusted is harmless on Linux for local work: use the `http` endpoint. `dotnet dev-certs https --trust` does not trust the certificate system-wide on Linux.
+
 ## 4. Ingest the posts
 
 Ingestion is not automatic. Take the API port from the dashboard:
