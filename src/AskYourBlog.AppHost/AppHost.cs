@@ -1,4 +1,10 @@
+using Microsoft.Extensions.Configuration;
+
 var builder = DistributedApplication.CreateBuilder(args);
+
+// Read the AppHost user secrets here, before the optional parameters are checked. The check below runs while
+// the builder is being composed, and it must not depend on when or whether the builder loads user secrets.
+builder.Configuration.AddUserSecrets(typeof(Program).Assembly, optional: true);
 
 // pgvector image: tag pg17 verified on Docker Hub (2026-11-02).
 // The password is an explicit parameter. Without it Aspire generates one per resource name and keeps it
@@ -24,6 +30,8 @@ var missingChatParameters = new[] { "chat-endpoint", "chat-model", "chat-api-key
     .Where(name => string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]))
     .ToList();
 var hasRemoteChat = missingChatParameters.Count == 0;
+// Names only, never values.
+Console.WriteLine($"AppHost parameters found in configuration: {string.Join(", ", builder.Configuration.GetSection("Parameters").GetChildren().Select(c => c.Key))}.");
 Console.WriteLine(hasRemoteChat
     ? "Remote chat provider: enabled."
     : $"Remote chat provider: disabled, no value for {string.Join(", ", missingChatParameters)}. Only local Ollama will answer.");
