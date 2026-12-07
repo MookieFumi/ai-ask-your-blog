@@ -37,6 +37,14 @@ Console.WriteLine(hasRemoteChat
     : $"Remote chat provider: disabled, no value for {string.Join(", ", missingChatParameters)}. Only local Ollama will answer.");
 if (hasRemoteChat)
 {
+    // Shown in the dashboard as an external dependency. Informational only: no health check, so it never
+    // spends quota or sends the key. The URL is the same chat-endpoint the API uses.
+    if (Uri.TryCreate(builder.Configuration["Parameters:chat-endpoint"], UriKind.Absolute, out var chatUri))
+    {
+        var remoteChat = builder.AddExternalService("remote-chat", chatUri);
+        api.WithReference(remoteChat);
+    }
+
     api.WithEnvironment("Chat__Remote__Endpoint", builder.AddParameter("chat-endpoint"))
         .WithEnvironment("Chat__Remote__Model", builder.AddParameter("chat-model"))
         .WithEnvironment("Chat__Remote__ApiKey", builder.AddParameter("chat-api-key", secret: true));

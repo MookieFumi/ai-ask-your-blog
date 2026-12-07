@@ -15,6 +15,7 @@
 {"question":"¿Cómo protejo microservicios con Keycloak y cómo se traduce a Entra ID?","expectedSlugs":["2026-08-18-microservicios-oauth-keycloak-lab","2026-08-17-oauth-oidc-keycloak-entra-id"],"answerable":true}
 {"question":"¿Qué dice el blog sobre GraphQL?","expectedSlugs":[],"answerable":false}
 {"question":"¿Cómo despliego mi API con Terraform en AWS?","expectedSlugs":[],"answerable":false}
-{"question":"¿Cómo configuro Redis como caché distribuida entre dos instancias de mi API?","expectedSlugs":[],"answerable":false}
+{"question":"¿Cómo configuro Redis como caché distribuida entre dos instancias de mi API?","expectedSlugs":["2026-11-08-dos-instancias-dos-verdades-balanceador"],"answerable":true}
 {"question":"What is the GitVersion.yml file for?","expectedSlugs":["2026-09-21-gitversion-versionado-semantico-dotnet"],"answerable":true}
 {"question":"¿Qué hace el atributo ObservableProperty del Community Toolkit?","expectedSlugs":["2024-06-11-maui-mvvm-community-toolkit"],"answerable":true}
+{"question":"¿Cómo indexo mis datos en Elasticsearch desde .NET?","expectedSlugs":[],"answerable":false}

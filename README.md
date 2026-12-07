@@ -6,7 +6,7 @@ Stack: .NET 10, Aspire 17, PostgreSQL + pgvector, Microsoft.Extensions.AI 11, Np
 
 ## Layout
 
-- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes). Resources: `postgres`, `blog-db`, `ollama`, `local-chat-model` (llama3.2:3b), `local-embedding-model` (nomic-embed-text) and `api`.
+- `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, Ollama, persistent volumes). Resources: `postgres`, `blog-db`, `ollama`, `local-chat-model` (llama3.2:3b), `local-embedding-model` (nomic-embed-text), `api` and, when the remote chat is configured, `remote-chat` (an informational external resource without health check).
 - `src/AskYourBlog.Api`: ingestion, chunking, retrieval, chat with provider fallback and the `/api/v1` endpoints (`ask`, `search`, `ingest`), plus OpenAPI and Scalar in development.
 - `src/AskYourBlog.Evaluation`: golden set runner.
 - `src/AskYourBlog.Tests`: unit tests.
@@ -75,7 +75,7 @@ curl -X POST http://localhost:<api-port>/api/v1/search -H "Content-Type: applica
 
 ## Evaluation
 
-`golden/golden.v1.jsonl` holds 20 draft questions (15 answerable, 3 without an answer in the published posts, 2 with exact terms). It is a draft: review the questions and expected posts before trusting the numbers.
+`golden/golden.v1.jsonl` holds 21 draft questions (16 answerable, 3 without an answer in the published posts, 2 with exact terms). It is a draft: review the questions and expected posts before trusting the numbers.
 
 With the API running and the index populated:
 
