@@ -18,7 +18,9 @@ public static class RagServiceCollectionExtensions
         services.AddSingleton(EmbeddingGeneratorFactory.Create(configuration));
         services.AddHostedService<DatabaseInitializer>();
 
-        services.AddSingleton(sp =>
+        // Registered explicitly as the abstract type: GetCollection returns a provider-specific subclass,
+        // and the consumers ask for VectorStoreCollection<string, BlogChunk>.
+        services.AddSingleton<VectorStoreCollection<string, BlogChunk>>(sp =>
         {
             var builder = new NpgsqlDataSourceBuilder(configuration.GetConnectionString("blog"));
             builder.UseVector();
