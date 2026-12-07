@@ -11,7 +11,7 @@ public static class EmbeddingGeneratorFactory
     // Run mode: local Ollama. Publish mode: a remote OpenAI-compatible provider.
     public static IEmbeddingGenerator<string, Embedding<float>> Create(IConfiguration configuration)
     {
-        var local = OllamaConnection.TryParse(configuration.GetConnectionString("embeddings"));
+        var local = OllamaConnection.TryParse(configuration.GetConnectionString("local-embedding-model"));
         if (local is not null)
         {
             return new OllamaApiClient(local.Endpoint, local.Model);
