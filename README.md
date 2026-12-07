@@ -34,9 +34,12 @@ Set the AppHost parameters once with user secrets:
 cd src/AskYourBlog.AppHost
 dotnet user-secrets set "Parameters:posts-dir" "<path-to-blog>/src/content/posts"
 dotnet user-secrets set "Parameters:admin-key" "<any-long-random-string>"
+dotnet user-secrets set "Parameters:postgres-password" "<any-password>"
 ```
 
-Only these two are required. The remote chat provider is optional: the AppHost wires it only when `chat-endpoint`, `chat-model` and `chat-api-key` are all set (Groq: `https://api.groq.com/openai/v1`, OpenRouter: `https://openrouter.ai/api/v1`). Set them the same way with `dotnet user-secrets set "Parameters:chat-endpoint" ...`. Without them only local Ollama answers; with them the remote provider goes first and local Ollama is the fallback.
+`postgres-password` is set explicitly on purpose: the database lives in the persistent volume `askyourblog-pgdata`, which keeps the password it was created with. If the password changes (or Aspire generates a new one), Postgres answers `password authentication failed for user "postgres"`. To recover without losing the index, put the original password back in the secret; to start over, delete the volume (`docker volume rm askyourblog-pgdata`, with the AppHost stopped) and ingest again.
+
+Only these three are required. The remote chat provider is optional: the AppHost wires it only when `chat-endpoint`, `chat-model` and `chat-api-key` are all set (Groq: `https://api.groq.com/openai/v1`, OpenRouter: `https://openrouter.ai/api/v1`). Set them the same way with `dotnet user-secrets set "Parameters:chat-endpoint" ...`. Without them only local Ollama answers; with them the remote provider goes first and local Ollama is the fallback.
 
 ```bash
 dotnet run --project src/AskYourBlog.AppHost
