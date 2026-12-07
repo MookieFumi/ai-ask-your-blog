@@ -85,6 +85,10 @@ dotnet run --project src/AskYourBlog.Evaluation -- http://localhost:<api-port> g
 
 Without arguments the URL defaults to `http://localhost:5136`, the API's own `http` profile, which is not necessarily the port Aspire assigns, so pass the one in the dashboard. In VS Code use the `Evaluation (golden set)` launch configuration; it asks for the API URL. It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
 
+## Retrieval
+
+Each chunk is embedded as `Post title > Section` followed by its text. A question fetches `Rag:Candidates` chunks (24), then keeps at most `Rag:MaxPerPost` per post (2) up to `Rag:Top` (6) in ranking order, so a question that needs two posts sees both. These values are in `appsettings.json`. After changing them, or the chunking, run the ingestion again (delete the volume or bump the collection version suffix when the chunks change) and run the golden set to compare.
+
 ## Dependencies
 
 All direct packages are on their latest stable version. `Microsoft.AspNetCore.OpenApi` stays on 10.0.x because its 11.x release targets net11.0 only. There are no overrides or pins of transitive packages.
