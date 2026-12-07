@@ -28,14 +28,11 @@ The AppHost declares these parameters. Set them once with user secrets so Aspire
 cd src/AskYourBlog.AppHost
 dotnet user-secrets set "Parameters:posts-dir" "<path-to-blog>/src/content/posts"
 dotnet user-secrets set "Parameters:admin-key" "<any-long-random-string>"
-dotnet user-secrets set "Parameters:chat-endpoint" ""
-dotnet user-secrets set "Parameters:chat-model" ""
-dotnet user-secrets set "Parameters:chat-api-key" ""
 ```
 
-Leaving the three `chat-*` values empty means the remote provider is skipped and only the local Ollama model answers (the code treats a provider without endpoint, model and key as not configured). Whether Aspire accepts empty parameter values is untested; if it prompts anyway, enter a placeholder for model and endpoint and leave the key empty.
+Only `posts-dir` and `admin-key` are required. The remote chat provider is optional: the AppHost wires it only when `chat-endpoint`, `chat-model` and `chat-api-key` are all set. Without them, only the local Ollama model answers.
 
-To use a remote provider later, fill in the three values (Groq: `https://api.groq.com/openai/v1`; OpenRouter: `https://openrouter.ai/api/v1`) with a model and key from the provider's dashboard. Check the current free limits first.
+To use a remote provider later, set the three values with `dotnet user-secrets set "Parameters:chat-endpoint" ...` (and `chat-model`, `chat-api-key`). Endpoints: Groq `https://api.groq.com/openai/v1`, OpenRouter `https://openrouter.ai/api/v1`; take the model and key from the provider dashboard. Check the current free limits first.
 
 ## 3. Run
 
