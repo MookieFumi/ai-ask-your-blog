@@ -1,8 +1,9 @@
 using AskYourBlog.Evaluation;
 
-// Usage: dotnet run --project src/AskYourBlog.Evaluation -- <apiBaseUrl> <goldenFile> [--no-timeout]
-// Needs the API running (aspire run) and the index populated (POST /api/v1/ingest).
-var baseUrl = args.Length > 0 ? args[0] : "http://localhost:5000";
+// Usage: dotnet run --project src/AskYourBlog.Evaluation -- <apiBaseUrl> <goldenFile>
+// Needs the AppHost running and the index populated (POST /api/v1/ingest).
+// The default URL is the http profile of the API; Aspire may assign another port (see the dashboard).
+var baseUrl = args.Length > 0 ? args[0] : "http://localhost:5136";
 var goldenFile = args.Length > 1 ? args[1] : "golden/golden.v1.jsonl";
 
 using var http = new HttpClient { BaseAddress = new Uri(baseUrl), Timeout = TimeSpan.FromMinutes(5) };

@@ -5,11 +5,11 @@ var postgres = builder.AddPostgres("postgres")
     .WithImage("pgvector/pgvector")
     .WithImageTag("pg17")
     .WithDataVolume("askyourblog-pgdata");
-var blog = postgres.AddDatabase("blog-db");
+var blogDb = postgres.AddDatabase("blog-db");
 
 var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
-    .WithReference(blog)
-    .WaitFor(blog)
+    .WithReference(blogDb)
+    .WaitFor(blogDb)
     .WithEnvironment("Blog__PostsDir", builder.AddParameter("posts-dir"))
     .WithEnvironment("Admin__Key", builder.AddParameter("admin-key", secret: true))
     .WithUrlForEndpoint("http", _ => new ResourceUrlAnnotation { Url = "/scalar/v1", DisplayText = "Scalar" });
@@ -37,10 +37,10 @@ else
 {
     // Local: Ollama with a persistent volume so models are not downloaded again.
     var ollama = builder.AddOllama("ollama").WithDataVolume();
-    var chat = ollama.AddModel("local-chat-model", "llama3.2:3b");
-    var embeddings = ollama.AddModel("local-embedding-model", "nomic-embed-text");
-    api.WithReference(chat).WaitFor(chat)
-        .WithReference(embeddings).WaitFor(embeddings);
+    var chatModel = ollama.AddModel("local-chat-model", "llama3.2:3b");
+    var embeddingModel = ollama.AddModel("local-embedding-model", "nomic-embed-text");
+    api.WithReference(chatModel).WaitFor(chatModel)
+        .WithReference(embeddingModel).WaitFor(embeddingModel);
 }
 
 builder.Build().Run();

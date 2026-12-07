@@ -4,7 +4,6 @@ namespace AskYourBlog.Api.Chunking;
 
 public sealed class BlogChunk
 {
-    // NOTE: not compiled against a real store yet. Attribute shapes follow Microsoft Learn.
     public const int Dimensions = 768; // nomic-embed-text. Same model for indexing and querying.
 
     [VectorStoreKey]
