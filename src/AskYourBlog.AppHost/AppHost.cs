@@ -11,13 +11,20 @@ var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
     .WithReference(blog)
     .WaitFor(blog)
     .WithEnvironment("Blog__PostsDir", builder.AddParameter("posts-dir"))
-    .WithEnvironment("Admin__Key", builder.AddParameter("admin-key", secret: true));
+    .WithEnvironment("Admin__Key", builder.AddParameter("admin-key", secret: true))
+    .WithUrlForEndpoint("http", _ => new ResourceUrlAnnotation { Url = "/scalar/v1", DisplayText = "Scalar" });
 
-// Remote chat provider (Groq or OpenRouter): endpoint, model and key live in parameters, never in code.
+// Remote chat provider (Groq or OpenRouter) is optional: it is wired only when endpoint, model and key
+// are all set (user secrets "Parameters:chat-*"). Without them only the local Ollama model answers.
 // Base URLs verified in the official docs (2026-11-02): https://api.groq.com/openai/v1 and https://openrouter.ai/api/v1
-api.WithEnvironment("Chat__Remote__Endpoint", builder.AddParameter("chat-endpoint"))
-    .WithEnvironment("Chat__Remote__Model", builder.AddParameter("chat-model"))
-    .WithEnvironment("Chat__Remote__ApiKey", builder.AddParameter("chat-api-key", secret: true));
+var hasRemoteChat = new[] { "chat-endpoint", "chat-model", "chat-api-key" }
+    .All(name => !string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]));
+if (hasRemoteChat)
+{
+    api.WithEnvironment("Chat__Remote__Endpoint", builder.AddParameter("chat-endpoint"))
+        .WithEnvironment("Chat__Remote__Model", builder.AddParameter("chat-model"))
+        .WithEnvironment("Chat__Remote__ApiKey", builder.AddParameter("chat-api-key", secret: true));
+}
 
 if (builder.ExecutionContext.IsPublishMode)
 {

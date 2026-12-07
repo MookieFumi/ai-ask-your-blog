@@ -14,7 +14,7 @@ public static class AskEndpoint
             }
 
             return Results.Ok(await service.AskAsync(request.Question, ct));
-        });
+        }).WithSummary("Answers a question with citations, or says it does not know.");
 
         return routes;
     }

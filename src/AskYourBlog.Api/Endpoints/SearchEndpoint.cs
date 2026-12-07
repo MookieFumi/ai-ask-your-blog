@@ -16,7 +16,7 @@ public static class SearchEndpoint
 
             var hits = await retriever.SearchAsync(request.Question, ct);
             return Results.Ok(hits.Select(h => new { postId = h.Chunk.PostId, section = h.Chunk.Section, url = h.Chunk.Url, score = h.Score }));
-        });
+        }).WithSummary("Returns the retrieved chunks with their scores, without calling the chat model.");
 
         return routes;
     }
