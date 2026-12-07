@@ -20,8 +20,13 @@ var api = builder.AddProject<Projects.AskYourBlog_Api>("api")
 // Remote chat provider (Groq or OpenRouter) is optional: it is wired only when endpoint, model and key
 // are all set (user secrets "Parameters:chat-*"). Without them only the local Ollama model answers.
 // Base URLs verified in the official docs (2026-11-02): https://api.groq.com/openai/v1 and https://openrouter.ai/api/v1
-var hasRemoteChat = new[] { "chat-endpoint", "chat-model", "chat-api-key" }
-    .All(name => !string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]));
+var missingChatParameters = new[] { "chat-endpoint", "chat-model", "chat-api-key" }
+    .Where(name => string.IsNullOrWhiteSpace(builder.Configuration[$"Parameters:{name}"]))
+    .ToList();
+var hasRemoteChat = missingChatParameters.Count == 0;
+Console.WriteLine(hasRemoteChat
+    ? "Remote chat provider: enabled."
+    : $"Remote chat provider: disabled, no value for {string.Join(", ", missingChatParameters)}. Only local Ollama will answer.");
 if (hasRemoteChat)
 {
     api.WithEnvironment("Chat__Remote__Endpoint", builder.AddParameter("chat-endpoint"))
