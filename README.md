@@ -40,6 +40,8 @@ Only these two are required. The remote chat provider is optional: the AppHost w
 dotnet run --project src/AskYourBlog.AppHost
 ```
 
+In VS Code, the `AppHost [http]` and `AppHost [https]` launch configurations do the same.
+
 Open the Aspire dashboard (the URL is printed in the console) and wait until `api` is running. The `api` resource has a **Scalar** link: the interactive API page is at `/scalar/v1` and the OpenAPI document at `/openapi/v1.json` (development only).
 
 If the .NET SDK was installed outside the default location (for example with dotnetup), set `DOTNET_ROOT` so the native AppHost executable finds it. The Kestrel warning about the developer certificate is harmless locally on Linux: use the `http` endpoint.
@@ -67,7 +69,7 @@ With the API running and the index populated:
 dotnet run --project src/AskYourBlog.Evaluation -- http://localhost:<api-port> golden/golden.v1.jsonl
 ```
 
-It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
+In VS Code use the `Evaluation (golden set)` launch configuration; it asks for the API URL. It reports recall@k, citation hit rate, abstention accuracy, citation validity and the score gap used to calibrate `Rag:MinScore`.
 
 ## Status
 

@@ -1,0 +1,38 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "AppHost [http]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/AskYourBlog.AppHost/AskYourBlog.AppHost.csproj",
+            "launchProfileName": "http",
+            "launchConfigurationId": "http"
+        },
+        {
+            "name": "AppHost [https]",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/AskYourBlog.AppHost/AskYourBlog.AppHost.csproj",
+            "launchProfileName": "https",
+            "launchConfigurationId": "https"
+        },
+        {
+            // Needs the AppHost running and the index populated. Asks for the API URL shown in the Aspire dashboard.
+            "name": "Evaluation (golden set)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/AskYourBlog.Evaluation/AskYourBlog.Evaluation.csproj",
+            "cwd": "${workspaceFolder}",
+            "args": ["${input:apiUrl}", "golden/golden.v1.jsonl"]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "apiUrl",
+            "type": "promptString",
+            "description": "API base URL (see the api resource in the Aspire dashboard)",
+            "default": "http://localhost:5136"
+        }
+    ]
+}
