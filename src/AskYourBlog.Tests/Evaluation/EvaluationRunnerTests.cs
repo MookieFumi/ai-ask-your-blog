@@ -85,7 +85,7 @@ public sealed class EvaluationRunnerTests
 
         var questions = GoldenSetReader.Read(path);
 
-        Assert.Equal(21, questions.Count);
+        Assert.Equal(56, questions.Count);
         Assert.All(questions.Where(q => !q.Answerable), q => Assert.Empty(q.ExpectedSlugs));
         Assert.All(questions.Where(q => q.Answerable), q => Assert.NotEmpty(q.ExpectedSlugs));
     }

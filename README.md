@@ -75,7 +75,7 @@ curl -X POST http://localhost:<api-port>/api/v1/search -H "Content-Type: applica
 
 ## Evaluation
 
-`golden/golden.v1.jsonl` holds 21 draft questions (16 answerable, 3 without an answer in the published posts, 2 with exact terms). It is a draft: review the questions and expected posts before trusting the numbers.
+`golden/golden.v1.jsonl` holds 56 draft questions (43 answerable, 13 without an answer in the published posts; they include questions that combine two posts, exact terms, English questions and questions about topics that only exist in unpublished posts). It is a draft: review the questions and expected posts before trusting the numbers.
 
 With the API running and the index populated:
 
