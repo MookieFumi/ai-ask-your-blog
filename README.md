@@ -7,7 +7,8 @@ Stack: .NET 10, Aspire, PostgreSQL + pgvector, Microsoft.Extensions.AI, local Ol
 ## Layout
 
 - `src/AskYourBlog.AppHost`: Aspire AppHost (Postgres with pgvector, persistent volume).
-- `src/AskYourBlog.Api`: ingestion and chunking (retrieval and answering come next).
+- `src/AskYourBlog.Api`: ingestion, chunking, retrieval, chat with provider fallback and the `/api/v1` endpoints (`ask`, `search`, `ingest`).
+- `src/AskYourBlog.Evaluation`: golden set runner.
 - `src/AskYourBlog.Tests`: unit tests.
 
 ## Posts source
@@ -16,7 +17,7 @@ Astro posts in `src/content/posts/yyyy-mm-dd-slug.md|mdx` of the blog repository
 
 ## Status
 
-Foundation only. Not yet run against Docker, Postgres or Ollama.
+All the pieces are implemented but the project has never been run against Docker, Postgres or Ollama. First run: see [docs/getting-started.md](docs/getting-started.md).
 
 ## Evaluation
 
