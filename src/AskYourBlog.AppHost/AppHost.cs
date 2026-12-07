@@ -1,7 +1,10 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 // pgvector image: tag pg17 verified on Docker Hub (2026-11-02).
-var postgres = builder.AddPostgres("postgres")
+// The password is an explicit parameter. Without it Aspire generates one per resource name and keeps it
+// in user secrets, so renaming the resource leaves the persistent volume with a password nobody knows.
+var postgresPassword = builder.AddParameter("postgres-password", secret: true);
+var postgres = builder.AddPostgres("postgres", password: postgresPassword)
     .WithImage("pgvector/pgvector")
     .WithImageTag("pg17")
     .WithDataVolume("askyourblog-pgdata");
